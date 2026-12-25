@@ -20,12 +20,12 @@ Khi khởi động (và khi reload cấu hình), một route builder đọc đ�
 
 ```yaml
 route:
-  id: card-issuing-inquiry
-  from: "platform:inquiry"
+  id: example-inquiry
+  from: "direct:example-inquiry"
   processors:
-    - validate: schema/card-inquiry.json
-    - enrich: customer-profile
-  to: "core-banking:accounts"
+    - validate: schema/example-request.json
+    - enrich: lookup-step
+  to: "downstream:example-service"
   timeout: 3000
   onError: standard-error-channel
 ```

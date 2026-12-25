@@ -7,17 +7,13 @@ tags: ["Feature Flags", "Unleash", "Redis", "Shared Libraries"]
 
 Feature flags are the tool you use to make changes safe. That makes changing the feature-flag system itself an awkward problem: the safety net is the thing you're replacing.
 
-This is how we moved a group of payment services from flags stored in Redis to [Unleash](https://www.getunleash.io/), without a coordinated cut-over day.
+This post describes an approach for moving a group of services from flags stored in Redis to [Unleash](https://www.getunleash.io/), without a coordinated cut-over day.
 
-## Where we started
+## A common starting point
 
-Flags lived as keys in Redis, read through a small shared library that every payment service depended on. It worked, but it had the usual limits of a home-grown setup:
+Many teams begin with flags as keys in Redis, read through a small shared library. It's quick to build, and it works. Over time teams usually want more than it gives them: a UI for changing flags, targeting so a flag can be on for some users only, and a record of who changed what. A dedicated tool like Unleash provides those.
 
-- no UI: changing a flag meant writing to Redis directly,
-- no targeting: a flag was on or off for everyone,
-- no audit trail of who changed what, and when.
-
-Unleash solves all three. The hard part wasn't Unleash. It was the dozens of call sites across many services that had to keep working during the move.
+The hard part isn't the new tool. It's every call site, across many services, that has to keep working during the move.
 
 ## Why not just switch?
 

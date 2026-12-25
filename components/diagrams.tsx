@@ -124,7 +124,7 @@ export function CoreBankingDiagram() {
       <Arrow x1={530} y1={112} x2={530} y2={126} />
       <Box x={430} y={128} w={200} h={38} label="Standardized Processors" sub="shared business components" />
       <Arrow x1={530} y1={166} x2={530} y2={180} />
-      <Box x={430} y={182} w={200} h={30} label="Encrypt-then-MAC" accent />
+      <Box x={430} y={182} w={200} h={30} label="Message integrity" accent />
 
       <Arrow x1={650} y1={92} x2={705} y2={92} />
       <Box x={660} y={60} w={120} h={64} label="Core Banking" sub="Oracle · JPA" />

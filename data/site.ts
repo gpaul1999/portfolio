@@ -190,8 +190,8 @@ export const projects: Project[] = [
               vi: "Một giao dịch có nhiều bước: giữ tiền, gọi đối tác, rồi chốt hoặc hoàn lại. Timeout không có nghĩa là thất bại, vì bên kia có thể đã xử lý xong. Nếu coi timeout như lỗi thường, tiền của khách có thể bị giữ lại.",
             },
             {
-              en: "My approach was to handle \"unknown\" as its own outcome. When the result of a hold is unclear, the flow sends a reversal and informs the billing service, so both sides end in the same state. The timeout check lives in one shared place instead of being repeated in each flow.",
-              vi: "Tôi xử lý \"chưa rõ kết quả\" như một trường hợp riêng. Khi không biết bước giữ tiền có thành công hay không, hệ thống gửi lệnh hoàn và báo cho service hoá đơn, để hai bên có cùng trạng thái. Phần kiểm tra timeout nằm ở một chỗ dùng chung, không lặp lại ở từng luồng.",
+              en: "My approach was to handle \"unknown\" as its own outcome. When the result of a hold is unclear, the flow sends a reversal and notifies the other side, so both systems end in the same state. The timeout check lives in one shared place instead of being repeated in each flow.",
+              vi: "Tôi xử lý \"chưa rõ kết quả\" như một trường hợp riêng. Khi không biết bước giữ tiền có thành công hay không, hệ thống gửi lệnh hoàn và báo cho phía bên kia, để hai hệ thống có cùng trạng thái. Phần kiểm tra timeout nằm ở một chỗ dùng chung, không lặp lại ở từng luồng.",
             },
           ],
         },
@@ -289,8 +289,8 @@ export const projects: Project[] = [
           vi: "Bổ sung lớp cache Redis và dùng Redis Pub/Sub, Streams cho giao tiếp bất đồng bộ giữa các dịch vụ phân tán.",
         },
         {
-          en: "Designed a secure transaction pipeline using an Encrypt-then-MAC mechanism to guarantee integrity and authenticity of sensitive payment data.",
-          vi: "Thiết kế pipeline giao dịch bảo mật theo cơ chế Encrypt-then-MAC để đảm bảo tính toàn vẹn và xác thực của dữ liệu thanh toán nhạy cảm.",
+          en: "Designed a secure transaction pipeline that protects the integrity and authenticity of sensitive payment data.",
+          vi: "Thiết kế pipeline giao dịch bảo mật, bảo vệ tính toàn vẹn và xác thực của dữ liệu thanh toán nhạy cảm.",
         },
         {
           en: "Built automated reporting workflows with file monitoring and real-time PDF generation using JasperReports, plus scheduled jobs for operational processes.",
@@ -536,12 +536,12 @@ export const timeline: TimelineItem[] = [
     },
     highlights: [
       {
-        en: "Delivered SMS-fee collection and automatic apartment-fee payment, from scheduled bill inquiry to ledger posting and customer notification",
-        vi: "Triển khai thu phí SMS và thanh toán phí chung cư tự động, từ truy vấn hoá đơn theo lịch đến hạch toán sổ cái và thông báo cho khách hàng",
+        en: "Delivered automated fee and bill collection flows end to end, from scheduled inquiry to ledger posting and customer notification",
+        vi: "Triển khai trọn vẹn các luồng thu phí và thu hoá đơn tự động, từ truy vấn theo lịch đến hạch toán sổ cái và thông báo cho khách hàng",
       },
       {
-        en: "Corrected timeout handling in partner bill payments so that money held by an unclear authorization is reversed",
-        vi: "Sửa cách xử lý timeout trong thanh toán hoá đơn qua đối tác, để khoản tiền đang bị giữ khi chưa rõ kết quả cấp phép được hoàn lại",
+        en: "Corrected timeout handling in payment flows so that money held by an unclear result is reversed",
+        vi: "Sửa cách xử lý timeout trong các luồng thanh toán, để khoản tiền đang bị giữ khi chưa rõ kết quả được hoàn lại",
       },
       {
         en: "Extended the shared feature-flag library and rolled it out across the payment services",
@@ -581,8 +581,8 @@ export const timeline: TimelineItem[] = [
         vi: "Ứng dụng Redis Pub/Sub và Streams cho giao tiếp bất đồng bộ giữa các dịch vụ phân tán",
       },
       {
-        en: "Applied Encrypt-then-MAC security mechanism to ensure integrity and authenticity of transactional messages",
-        vi: "Áp dụng cơ chế bảo mật Encrypt-then-MAC đảm bảo tính toàn vẹn và xác thực của thông điệp giao dịch",
+        en: "Secured transactional messages to ensure their integrity and authenticity",
+        vi: "Bảo mật thông điệp giao dịch, đảm bảo tính toàn vẹn và xác thực",
       },
     ],
     tech: ["Quarkus", "Apache Camel", "Redis", "Oracle", "JasperReports"],

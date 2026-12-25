@@ -7,17 +7,13 @@ tags: ["Feature Flags", "Unleash", "Redis", "Shared Libraries"]
 
 Feature flag là công cụ bạn dùng để thay đổi một cách an toàn. Điều đó khiến việc thay chính hệ thống feature flag trở thành một bài toán khó xử: tấm lưới an toàn lại chính là thứ bạn đang thay.
 
-Đây là cách chúng tôi chuyển một nhóm service thanh toán từ flag lưu trong Redis sang [Unleash](https://www.getunleash.io/), mà không cần một ngày chuyển đổi đồng loạt.
+Bài này mô tả một cách tiếp cận để chuyển một nhóm service từ flag lưu trong Redis sang [Unleash](https://www.getunleash.io/), mà không cần một ngày chuyển đổi đồng loạt.
 
-## Điểm xuất phát
+## Một điểm xuất phát phổ biến
 
-Flag được lưu dưới dạng key trong Redis, đọc qua một thư viện dùng chung nhỏ mà service thanh toán nào cũng phụ thuộc. Cách này chạy được, nhưng có những giới hạn quen thuộc của một giải pháp tự làm:
+Nhiều team bắt đầu với flag lưu dưới dạng key trong Redis, đọc qua một thư viện dùng chung nhỏ. Cách này làm nhanh và chạy được. Theo thời gian, team thường cần nhiều hơn những gì nó cung cấp: giao diện để đổi flag, targeting để chỉ bật flag cho một nhóm người dùng, và lịch sử ai đã đổi gì. Một công cụ chuyên dụng như Unleash đáp ứng được những điều đó.
 
-- không có giao diện: đổi flag nghĩa là ghi thẳng vào Redis,
-- không có targeting: một flag chỉ bật hoặc tắt cho tất cả mọi người,
-- không có lịch sử ai đã đổi gì, vào lúc nào.
-
-Unleash giải quyết cả ba. Phần khó không nằm ở Unleash, mà ở hàng chục chỗ gọi trên nhiều service vẫn phải chạy đúng trong suốt quá trình chuyển.
+Phần khó không nằm ở công cụ mới, mà ở mọi chỗ gọi trên nhiều service vẫn phải chạy đúng trong suốt quá trình chuyển.
 
 ## Sao không đổi một lần cho xong?
 
