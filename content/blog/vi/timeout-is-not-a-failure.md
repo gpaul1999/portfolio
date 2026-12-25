@@ -68,11 +68,13 @@ Timeout không giống nhau, và phân biệt chúng rất đáng công:
 
 ```java
 CallOutcome classify(Throwable error) {
-    if (error instanceof ConnectException) return new Rejected("connect failed");
-    if (isTimeout(error))                  return new Unknown(error);
-    return new Rejected(error.getMessage());
+    if (error instanceof ConnectException)         return new Rejected("never sent");
+    if (error instanceof PartnerRejection rejected) return new Rejected(rejected.reason());
+    return new Unknown(error); // timeouts, resets, anything not proven to have failed
 }
 ```
+
+Để ý giá trị mặc định: một lỗi chỉ được coi là thất bại khi bạn chứng minh được request không gây ra tác động gì. Kết nối bị reset giữa lúc đang nhận response cũng "chưa rõ" y như timeout. Khi nghi ngờ, hãy trả về `Unknown`.
 
 ## Lệnh hoàn phải gửi lại được nhiều lần
 

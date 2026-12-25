@@ -311,8 +311,8 @@ export const projects: Project[] = [
           vi: "Cải thiện hơn 30% thời gian phản hồi API ở kịch bản tải cao",
         },
         {
-          en: "A transaction processing module supporting high-concurrency internal banking operations",
-          vi: "Mô-đun xử lý giao dịch hỗ trợ nghiệp vụ ngân hàng nội bộ với độ đồng thời cao",
+          en: "A transaction processing module designed for high-concurrency internal banking operations",
+          vi: "Mô-đun xử lý giao dịch được thiết kế cho nghiệp vụ ngân hàng nội bộ với độ đồng thời cao",
         },
       ],
     },
@@ -541,7 +541,7 @@ export const timeline: TimelineItem[] = [
       },
       {
         en: "Corrected timeout handling in partner bill payments so that money held by an unclear authorization is reversed",
-        vi: "Sửa cách xử lý timeout trong thanh toán hoá đơn qua đối tác, để khoản tiền bị giữ bởi một lệnh cấp phép chưa rõ kết quả được hoàn lại",
+        vi: "Sửa cách xử lý timeout trong thanh toán hoá đơn qua đối tác, để khoản tiền đang bị giữ khi chưa rõ kết quả cấp phép được hoàn lại",
       },
       {
         en: "Extended the shared feature-flag library and rolled it out across the payment services",

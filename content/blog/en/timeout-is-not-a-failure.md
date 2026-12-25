@@ -68,11 +68,13 @@ Putting this rule in **one shared place**, a single classifier that turns except
 
 ```java
 CallOutcome classify(Throwable error) {
-    if (error instanceof ConnectException) return new Rejected("connect failed");
-    if (isTimeout(error))                  return new Unknown(error);
-    return new Rejected(error.getMessage());
+    if (error instanceof ConnectException)         return new Rejected("never sent");
+    if (error instanceof PartnerRejection rejected) return new Rejected(rejected.reason());
+    return new Unknown(error); // timeouts, resets, anything not proven to have failed
 }
 ```
+
+Note the default: an error counts as a failure only when you can prove the request had no effect. A connection reset halfway through the response is just as unknown as a timeout. When in doubt, it's `Unknown`.
 
 ## Make the reversal safe to repeat
 
