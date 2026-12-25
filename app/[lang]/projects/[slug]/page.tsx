@@ -57,6 +57,11 @@ export default async function ProjectPage({
             {t(project.title, lang)}
           </h1>
           <p className="mt-3 text-accent-strong">{t(project.subtitle, lang)}</p>
+          {project.period && (
+            <p className="mt-2 font-mono text-xs text-muted">
+              {t(project.period, lang)}
+            </p>
+          )}
 
           {/* Meta blocks */}
           <div className="mt-8 grid gap-4 sm:grid-cols-3">
@@ -101,26 +106,49 @@ export default async function ProjectPage({
             <p className="leading-relaxed text-muted">{t(study.context, lang)}</p>
           </section>
 
-          <section className="mt-10">
-            <h2 className="mb-3 font-serif text-2xl font-medium">
-              {t(ui.projects.problem, lang)}
-            </h2>
-            <p className="leading-relaxed text-muted">{t(study.problem, lang)}</p>
-          </section>
+          {study.problem && (
+            <section className="mt-10">
+              <h2 className="mb-3 font-serif text-2xl font-medium">
+                {t(ui.projects.problem, lang)}
+              </h2>
+              <p className="leading-relaxed text-muted">{t(study.problem, lang)}</p>
+            </section>
+          )}
 
-          <section className="mt-10">
-            <h2 className="mb-3 font-serif text-2xl font-medium">
-              {t(ui.projects.solution, lang)}
-            </h2>
-            <ul className="flex flex-col gap-3">
-              {study.solution.map((item) => (
-                <li key={item.en} className="flex gap-3 leading-relaxed text-muted">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                  {t(item, lang)}
-                </li>
+          {study.solution && (
+            <section className="mt-10">
+              <h2 className="mb-3 font-serif text-2xl font-medium">
+                {t(ui.projects.solution, lang)}
+              </h2>
+              <ul className="flex flex-col gap-3">
+                {study.solution.map((item) => (
+                  <li key={item.en} className="flex gap-3 leading-relaxed text-muted">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                    {t(item, lang)}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {study.challenges?.map((challenge, i) => (
+            <section key={challenge.title.en} className="mt-10">
+              <p className="mb-1 font-mono text-xs uppercase text-accent-strong">
+                {t(ui.projects.challenge, lang)} {i + 1}
+              </p>
+              <h2 className="mb-3 font-serif text-2xl font-medium">
+                {t(challenge.title, lang)}
+              </h2>
+              {challenge.body.map((paragraph) => (
+                <p
+                  key={paragraph.en}
+                  className="mb-4 leading-relaxed text-muted last:mb-0"
+                >
+                  {t(paragraph, lang)}
+                </p>
               ))}
-            </ul>
-          </section>
+            </section>
+          ))}
 
           <section className="mt-10">
             <h2 className="mb-4 font-serif text-2xl font-medium">

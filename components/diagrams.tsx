@@ -105,7 +105,7 @@ function Defs() {
 
 export function CoreBankingDiagram() {
   return (
-    <svg viewBox="0 0 800 430" className="h-auto w-full" role="img" aria-label="Core banking microservice platform architecture">
+    <svg viewBox="0 0 800 430" className="h-auto w-full" role="img" aria-label="Domestic credit card payment system architecture">
       <Defs />
       <Box x={20} y={60} w={140} h={64} label="Banking Channels" sub="internal services" />
       <Arrow x1={160} y1={92} x2={215} y2={92} />
@@ -124,7 +124,7 @@ export function CoreBankingDiagram() {
       <Arrow x1={530} y1={112} x2={530} y2={126} />
       <Box x={430} y={128} w={200} h={38} label="Standardized Processors" sub="shared business components" />
       <Arrow x1={530} y1={166} x2={530} y2={180} />
-      <Box x={430} y={182} w={200} h={30} label="Author-then-MAC" accent />
+      <Box x={430} y={182} w={200} h={30} label="Encrypt-then-MAC" accent />
 
       <Arrow x1={650} y1={92} x2={705} y2={92} />
       <Box x={660} y={60} w={120} h={64} label="Core Banking" sub="Oracle · JPA" />
@@ -146,32 +146,39 @@ export function CoreBankingDiagram() {
 
 export function VikkiDiagram() {
   return (
-    <svg viewBox="0 0 800 400" className="h-auto w-full" role="img" aria-label="Vikki Bank core banking architecture">
+    <svg viewBox="0 0 800 386" className="h-auto w-full" role="img" aria-label="Digital banking payment platform, high-level view">
       <Defs />
-      <Box x={40} y={30} w={200} h={60} label="Onboarding" sub="Jmix · Spring Boot" />
-      <Box x={300} y={30} w={200} h={60} label="Accounts" sub="lifecycle management" />
-      <Box x={560} y={30} w={200} h={60} label="Transactions" sub="ACID REST APIs" />
+      {/* Channels */}
+      <Box x={20} y={70} w={150} h={60} label="Mobile app" sub="customers" />
+      <Box x={20} y={170} w={150} h={60} label="Internal portal" sub="bank staff" />
+      <Arrow x1={170} y1={100} x2={236} y2={120} />
+      <Arrow x1={170} y1={200} x2={236} y2={180} />
 
-      {/* Kafka bus */}
-      <rect x={40} y={160} width={720} height={50} rx={12} className="fill-accent-soft stroke-accent" strokeWidth={1.5} />
-      <text x={400} y={182} textAnchor="middle" className="fill-accent-strong text-[13px] font-semibold">
-        Apache Kafka — event bus
+      {/* Payment services */}
+      <rect x={240} y={40} width={290} height={220} rx={16} className="fill-surface-2 stroke-border-soft" strokeWidth={1.5} />
+      <text x={385} y={66} textAnchor="middle" className="fill-foreground text-[13px] font-semibold">
+        Payment services
       </text>
-      <text x={400} y={198} textAnchor="middle" className="fill-muted text-[10px]">
-        reliable inter-service transaction events
+      <text x={385} y={82} textAnchor="middle" className="fill-muted text-[10px]">
+        Spring Boot · WebFlux
       </text>
+      <Box x={260} y={96} w={250} h={40} label="Transfers · QR" sub="internal and interbank" />
+      <Box x={260} y={146} w={250} h={40} label="Bill payment · Fees" sub="scheduled and manual" />
+      <Box x={260} y={196} w={250} h={40} label="Unclear result → reversal" accent />
 
-      <Arrow x1={140} y1={90} x2={140} y2={156} />
-      <Arrow x1={400} y1={90} x2={400} y2={156} />
-      <Arrow x1={660} y1={90} x2={660} y2={156} />
+      {/* Downstream */}
+      <Box x={620} y={40} w={160} h={56} label="Core banking" sub="ledger posting" />
+      <Box x={620} y={122} w={160} h={56} label="Payment networks" sub="interbank, QR" />
+      <Box x={620} y={204} w={160} h={56} label="Partners" sub="billers" />
+      <Arrow x1={530} y1={90} x2={616} y2={68} />
+      <Arrow x1={530} y1={150} x2={616} y2={150} />
+      <Arrow x1={530} y1={210} x2={616} y2={232} />
 
-      <Box x={40} y={280} w={200} h={60} label="Redis" sub="high-concurrency cache" />
-      <Box x={300} y={280} w={200} h={60} label="PostgreSQL" sub="transactional store" />
-      <Box x={560} y={280} w={200} h={60} label="Prometheus · Grafana" sub="monitoring, Docker deploys" />
-
-      <Arrow x1={140} y1={276} x2={140} y2={214} dashed />
-      <Arrow x1={400} y1={214} x2={400} y2={276} />
-      <Arrow x1={660} y1={276} x2={660} y2={214} dashed />
+      {/* Shared infrastructure */}
+      <Box x={240} y={310} w={135} h={56} label="Kafka" sub="payment events" />
+      <Box x={395} y={310} w={135} h={56} label="Redis" sub="locks · flags" />
+      <Arrow x1={307} y1={262} x2={307} y2={306} dashed />
+      <Arrow x1={462} y1={262} x2={462} y2={306} dashed />
     </svg>
   );
 }

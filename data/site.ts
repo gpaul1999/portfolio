@@ -12,8 +12,8 @@ export const site = {
     vi: "Kỹ sư phần mềm Java",
   } satisfies L,
   tagline: {
-    en: "Backend engineer with 4+ years of experience building scalable microservices for banking and enterprise systems — designing transactional workflows, event-driven services, and resilient backends built for high concurrency.",
-    vi: "Kỹ sư backend với hơn 4 năm kinh nghiệm xây dựng microservices cho hệ thống ngân hàng và doanh nghiệp — thiết kế luồng giao dịch, dịch vụ hướng sự kiện và backend chịu tải cao.",
+    en: "Backend engineer with nearly 5 years of experience building banking and enterprise systems, currently working on payments for a digital bank: transfers, bill collection, and fees.",
+    vi: "Kỹ sư backend với gần 5 năm kinh nghiệm xây dựng hệ thống ngân hàng và doanh nghiệp, hiện làm mảng thanh toán cho một ngân hàng số: chuyển tiền, thu hoá đơn và thu phí.",
   } satisfies L,
   location: {
     en: "Ho Chi Minh City, Vietnam",
@@ -22,7 +22,7 @@ export const site = {
   email: "votannguyen1599@gmail.com",
   metaTitle: "Vo Tan Nguyen — Java Software Engineer",
   metaDescription:
-    "Portfolio of Vo Tan Nguyen, a Java software engineer building scalable microservices for banking and enterprise systems.",
+    "Portfolio of Vo Tan Nguyen, a Java backend engineer building payment and banking systems.",
   resumeUrl: "/resume.pdf",
   socials: {
     github: "https://github.com/gpaul1999",
@@ -34,16 +34,16 @@ export const site = {
 export const about: { paragraphs: L[] } = {
   paragraphs: [
     {
-      en: "I'm a backend engineer specializing in Core Banking workflows, event-driven communication, and distributed backend services using Quarkus, Spring Boot, Apache Camel, Kafka, and Redis.",
-      vi: "Tôi là kỹ sư backend chuyên về nghiệp vụ Core Banking, giao tiếp hướng sự kiện và các dịch vụ backend phân tán, sử dụng Quarkus, Spring Boot, Apache Camel, Kafka và Redis.",
+      en: "I'm a backend engineer working on payment systems with Java, Spring Boot, Kafka and Redis. I currently build payment features for Vikki Bank, from fund transfers to automatic bill collection and fee management.",
+      vi: "Tôi là kỹ sư backend làm về hệ thống thanh toán với Java, Spring Boot, Kafka và Redis. Hiện tôi xây dựng các tính năng thanh toán cho Vikki Bank, từ chuyển tiền đến thu hoá đơn tự động và quản lý phí.",
     },
     {
-      en: "I have hands-on experience designing transactional workflows, centralized error handling, dynamic route configuration, and secure message processing for systems that handle millions of requests per day.",
-      vi: "Tôi có kinh nghiệm thực chiến trong thiết kế luồng giao dịch, xử lý lỗi tập trung, cấu hình route động và xử lý thông điệp bảo mật cho các hệ thống phục vụ hàng triệu request mỗi ngày.",
+      en: "I care about what happens when things go wrong: timeouts, reversals, duplicate requests, and jobs that fail halfway.",
+      vi: "Tôi quan tâm đến những gì xảy ra khi hệ thống gặp sự cố: timeout, hoàn tiền, request trùng lặp và job bị dừng giữa chừng.",
     },
     {
-      en: "I'm passionate about building maintainable, resilient backend systems optimized for high concurrency and real-time processing, and I enjoy working in Agile environments where I can keep learning and improving.",
-      vi: "Tôi đam mê xây dựng các hệ thống backend dễ bảo trì, có khả năng chịu lỗi, tối ưu cho xử lý đồng thời cao và thời gian thực, và thích làm việc trong môi trường Agile nơi tôi có thể liên tục học hỏi.",
+      en: "I'm passionate about building maintainable, resilient backend systems, and I enjoy working in Agile environments where I can keep learning and improving.",
+      vi: "Tôi đam mê xây dựng các hệ thống backend dễ bảo trì, có khả năng chịu lỗi, và thích làm việc trong môi trường Agile nơi tôi có thể liên tục học hỏi.",
     },
   ],
 };
@@ -56,7 +56,7 @@ export type SkillGroup = {
 export const skillGroups: SkillGroup[] = [
   {
     title: { en: "Languages", vi: "Ngôn ngữ lập trình" },
-    skills: ["Java (8+)", "JavaScript", "SQL", "HTML", "CSS", "XML"],
+    skills: ["Java (8 to 25)", "JavaScript", "SQL", "HTML", "CSS", "XML"],
   },
   {
     title: { en: "Frameworks & Libraries", vi: "Framework & Thư viện" },
@@ -64,6 +64,10 @@ export const skillGroups: SkillGroup[] = [
       "Spring Boot",
       "Spring MVC",
       "Spring Security",
+      "Spring WebFlux",
+      "R2DBC",
+      "Quartz",
+      "Resilience4j",
       "Quarkus",
       "Apache Camel",
       "Kafka",
@@ -80,6 +84,7 @@ export const skillGroups: SkillGroup[] = [
       "SQL Server",
       "PostgreSQL",
       "Oracle",
+      "Liquibase",
       "Schema design",
       "Indexing",
       "Query optimization",
@@ -90,141 +95,44 @@ export const skillGroups: SkillGroup[] = [
     title: { en: "Tools & Practices", vi: "Công cụ & Quy trình" },
     skills: [
       "Docker",
+      "Kubernetes",
+      "AWS (Aurora, KMS, API Gateway)",
+      "GitHub Actions",
       "Git",
       "Jira",
       "Prometheus",
       "Grafana",
+      "OpenTelemetry",
+      "Unleash",
+      "Testcontainers",
       "Postman",
-      "SonarLint",
+      "SonarQube",
       "Agile",
       "CI/CD",
       "RESTful APIs",
     ],
   },
-];
-
-export type ProductStatus = "live" | "beta" | "building";
-
-export type Product = {
-  slug: string;
-  name: string;
-  tagline: L;
-  description: L;
-  status: ProductStatus;
-  url: string;
-  image?: string; // path under /public
-  tech: string[];
-  role: L;
-  intro: L; // opening paragraph on the detail page
-  features: Array<{ title: L; description: L }>;
-  operations: L[]; // how the product is built and run
-};
-
-export const products: Product[] = [
   {
-    slug: "contgo",
-    name: "ContGo",
-    tagline: {
-      en: "Fleet management for Vietnamese container trucking companies — trips, costs, fuel, and per-trip profit in one screen.",
-      vi: "Quản lý đội xe container cho nhà xe Việt — chuyến, chi phí, nhiên liệu và lãi/lỗ từng chuyến gọn trong một màn hình.",
-    },
-    description: {
-      en: "A SaaS platform that replaces Excel sheets and paper notebooks for fleet owners running 5–30 container trucks. Dispatchers manage trips and approvals on the web; drivers snap receipts and log fuel right inside a Zalo Mini App — no app install needed.",
-      vi: "Nền tảng SaaS thay thế Excel và sổ tay cho chủ nhà xe vận hành 5–30 đầu container. Điều hành quản lý chuyến và duyệt chi trên web; tài xế chụp hóa đơn, ghi nhiên liệu ngay trong Zalo Mini App — không cần cài app.",
-    },
-    status: "live",
-    url: "https://contgo.pages.dev/",
-    image: "/products/contgo.png",
-    tech: [
-      "Spring Boot 3",
-      "PostgreSQL",
-      "Flyway",
-      "JWT",
-      "React 18",
-      "Vite",
-      "Tailwind CSS",
-      "Zalo Mini App",
-      "Docker",
-      "Cloudflare Pages",
-      "Railway",
-    ],
-    role: {
-      en: "Founder · solo design, build & operations",
-      vi: "Sáng lập · một mình thiết kế, xây dựng & vận hành",
-    },
-    intro: {
-      en: "Fleet owners running container trucks usually track everything across Excel, paper notebooks, and phone calls: fuel in one place, tolls in a driver's memory, advances on paper. The question they can't answer is the one that matters — which trips actually make money. ContGo turns every trip into one number: revenue − costs − advances = profit or loss.",
-      vi: "Chủ nhà xe container thường quản lý mọi thứ bằng Excel, sổ tay và những cuộc điện thoại: dầu ghi một nơi, cầu đường tài xế nhớ, tạm ứng ghi giấy. Câu hỏi họ không trả lời được lại là câu quan trọng nhất — chuyến nào thực sự có lời. ContGo biến mỗi chuyến xe thành một con số: doanh thu − chi phí − tạm ứng = lãi/lỗ.",
-    },
-    features: [
-      {
-        title: { en: "Trip orders", vi: "Lệnh xe" },
-        description: {
-          en: "Create trips, assign drivers, and track status in real time.",
-          vi: "Tạo chuyến, giao tài xế, theo dõi trạng thái real-time.",
-        },
-      },
-      {
-        title: { en: "Expenses & advances", vi: "Chi phí & tạm ứng" },
-        description: {
-          en: "Drivers snap receipt photos on Zalo; dispatchers approve in one tap.",
-          vi: "Tài xế chụp hóa đơn gửi ngay trên Zalo, điều hành duyệt 1 chạm.",
-        },
-      },
-      {
-        title: { en: "Fuel log", vi: "Nhật ký nhiên liệu" },
-        description: {
-          en: "Liters, cost, and station — price per liter computed automatically.",
-          vi: "Ghi lít, số tiền, trạm xăng — tính đơn giá/lít tự động.",
-        },
-      },
-      {
-        title: { en: "Per-trip settlement", vi: "Quyết toán từng chuyến" },
-        description: {
-          en: "Revenue − costs − advances = profit or loss, clear for every trip.",
-          vi: "Doanh thu − chi phí − tạm ứng = lãi/lỗ, rõ ràng cho từng chuyến.",
-        },
-      },
-      {
-        title: { en: "Expiry alerts", vi: "Cảnh báo hết hạn" },
-        description: {
-          en: "Inspection, insurance, and driver licenses flagged 15 days ahead.",
-          vi: "Đăng kiểm, bảo hiểm, bằng lái được nhắc trước 15 ngày.",
-        },
-      },
-      {
-        title: { en: "Reports & Excel export", vi: "Báo cáo & xuất Excel" },
-        description: {
-          en: "Revenue, driver performance, and fuel consumption reports.",
-          vi: "Báo cáo doanh thu, hiệu suất tài xế, tiêu hao nhiên liệu.",
-        },
-      },
-    ],
-    operations: [
-      {
-        en: "Spring Boot 3 API with JWT security and PostgreSQL, schema-managed with Flyway migrations, deployed on Railway.",
-        vi: "API Spring Boot 3 với bảo mật JWT và PostgreSQL, quản lý schema bằng Flyway migration, triển khai trên Railway.",
-      },
-      {
-        en: "React 18 + Vite + Tailwind frontend served as a static site on Cloudflare Pages.",
-        vi: "Frontend React 18 + Vite + Tailwind chạy dạng static site trên Cloudflare Pages.",
-      },
-      {
-        en: "Driver app built as a Zalo Mini App, so drivers use it inside Zalo with zero installation.",
-        vi: "Ứng dụng cho tài xế xây dựng dạng Zalo Mini App — tài xế dùng ngay trong Zalo, không cần cài đặt.",
-      },
-      {
-        en: "Dockerized local development with docker-compose mirroring the production topology.",
-        vi: "Môi trường phát triển đóng gói Docker với docker-compose mô phỏng đúng cấu trúc production.",
-      },
+    title: { en: "Domain", vi: "Nghiệp vụ" },
+    skills: [
+      "Payment lifecycle",
+      "Core banking GL posting",
+      "Idempotency",
+      "ISO 8583",
     ],
   },
 ];
 
+export type Challenge = {
+  title: L;
+  body: L[];
+};
+
 export type CaseStudy = {
   context: L;
-  problem: L;
-  solution: L[];
+  problem?: L;
+  solution?: L[];
+  challenges?: Challenge[];
   results: L[];
   role: L;
   team: L;
@@ -234,6 +142,7 @@ export type Project = {
   slug: string;
   title: L;
   subtitle: L;
+  period?: L;
   description: L;
   tech: string[];
   link?: string;
@@ -244,18 +153,107 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "vikki-bank-core-banking",
+    title: {
+      en: "Vikki Bank — Digital Banking Payment Platform",
+      vi: "Vikki Bank — Nền tảng thanh toán ngân hàng số",
+    },
+    subtitle: {
+      en: "Backend Developer · 20-person payment team, 150+ program",
+      vi: "Backend Developer · Team thanh toán 20 người, chương trình 150+ người",
+    },
+    description: {
+      en: "Payment platform of a digital bank: internal and interbank transfers, QR, bill payment, fees, and the portal used by bank staff.",
+      vi: "Hệ thống thanh toán của một ngân hàng số: chuyển tiền nội bộ và liên ngân hàng, QR, thanh toán hoá đơn, thu phí và portal dành cho nhân viên ngân hàng.",
+    },
+    tech: ["Java 25", "Spring Boot", "WebFlux", "Kafka", "Redis", "PostgreSQL"],
+    featured: true,
+    caseStudy: {
+      role: { en: "Backend Developer", vi: "Backend Developer" },
+      team: {
+        en: "20-person payment team · 150+ program",
+        vi: "Team thanh toán 20 người · chương trình 150+ người",
+      },
+      context: {
+        en: "Vikki is a digital bank in Vietnam. Its payment platform handles transfers, QR, bill payment and fees across many Spring Boot services, developed by a program of 150+ people. I work in the 20-person payment team, on both the backend services and the internal portal.",
+        vi: "Vikki là ngân hàng số tại Việt Nam. Hệ thống thanh toán xử lý chuyển tiền, QR, thanh toán hoá đơn và thu phí trên nhiều service Spring Boot, do chương trình hơn 150 người phát triển. Tôi thuộc team thanh toán 20 người, làm cả backend và portal nội bộ.",
+      },
+      challenges: [
+        {
+          title: {
+            en: "When a payment step times out",
+            vi: "Khi một bước thanh toán bị timeout",
+          },
+          body: [
+            {
+              en: "A payment has several steps: hold the money, call the partner, then settle or reverse. A timeout is not a failure: the other side may have completed the request. Treating it as an ordinary failure can leave a customer's money on hold.",
+              vi: "Một giao dịch có nhiều bước: giữ tiền, gọi đối tác, rồi chốt hoặc hoàn lại. Timeout không có nghĩa là thất bại, vì bên kia có thể đã xử lý xong. Nếu coi timeout như lỗi thường, tiền của khách có thể bị giữ lại.",
+            },
+            {
+              en: "My approach was to handle \"unknown\" as its own outcome. When the result of a hold is unclear, the flow sends a reversal and informs the billing service, so both sides end in the same state. The timeout check lives in one shared place instead of being repeated in each flow.",
+              vi: "Tôi xử lý \"chưa rõ kết quả\" như một trường hợp riêng. Khi không biết bước giữ tiền có thành công hay không, hệ thống gửi lệnh hoàn và báo cho service hoá đơn, để hai bên có cùng trạng thái. Phần kiểm tra timeout nằm ở một chỗ dùng chung, không lặp lại ở từng luồng.",
+            },
+          ],
+        },
+        {
+          title: {
+            en: "Collecting fees automatically without charging twice",
+            vi: "Thu phí tự động mà không thu hai lần",
+          },
+          body: [
+            {
+              en: "Fees can be collected by a scheduled job or paid manually by the customer, and both can happen at the same time. I used a Redis lock per customer so only one of them runs. If the fee service is unavailable, the bill is recalculated in a later step instead of being lost. Scheduled jobs skip a single bad bill, but stop early when failures keep repeating.",
+              vi: "Phí có thể do job thu theo lịch hoặc do khách tự trả, và hai việc này có thể xảy ra cùng lúc. Tôi dùng Redis lock theo từng khách hàng để chỉ một bên được chạy. Nếu service tính phí không phản hồi, hoá đơn được tính lại ở bước sau chứ không bị mất. Job bỏ qua một hoá đơn lỗi, nhưng dừng sớm khi lỗi lặp lại liên tục.",
+            },
+          ],
+        },
+        {
+          title: {
+            en: "Changing feature-flag provider without a big switch",
+            vi: "Đổi hệ thống feature flag mà không phải chuyển một lần",
+          },
+          body: [
+            {
+              en: "Flags were read from Redis, and the team wanted to move to Unleash. I extended the shared library so a service can read from either source, with safe defaults when a flag cannot be read. Services could then move gradually and return to Redis if needed.",
+              vi: "Flag trước đây đọc từ Redis, team muốn chuyển sang Unleash. Tôi mở rộng thư viện dùng chung để mỗi service đọc được từ cả hai nguồn, và có giá trị mặc định an toàn khi không đọc được flag. Nhờ vậy từng service chuyển dần, và quay lại Redis được khi cần.",
+            },
+          ],
+        },
+      ],
+      results: [
+        {
+          en: "Unclear payment results are reversed instead of being left on hold",
+          vi: "Giao dịch chưa rõ kết quả được hoàn lại, không để tiền bị giữ",
+        },
+        {
+          en: "Automatic and manual fee collection no longer run at the same time for one customer",
+          vi: "Thu tự động và trả thủ công không còn chạy cùng lúc cho một khách hàng",
+        },
+        {
+          en: "One shared feature-flag library used across the payment services",
+          vi: "Các service thanh toán dùng chung một thư viện feature flag",
+        },
+        {
+          en: "Line coverage of the main payment service raised from about 70% to 80%",
+          vi: "Coverage theo dòng của service thanh toán chính tăng từ khoảng 70% lên 80%",
+        },
+      ],
+    },
+  },
+  {
     slug: "core-banking-microservice-platform",
     title: {
-      en: "Core Banking Microservice Platform",
-      vi: "Nền tảng Microservice Core Banking",
+      en: "Domestic Credit Card Payment System",
+      vi: "Hệ thống thanh toán thẻ tín dụng nội địa",
     },
     subtitle: {
       en: "Lead Developer · Team of 3",
       vi: "Lead Developer · Nhóm 3 người",
     },
+    period: { en: "Mar 2025 — Nov 2025", vi: "03/2025 — 11/2025" },
     description: {
-      en: "Payment system for a domestic credit card issuing program — a modular microservice platform handling millions of transactional requests per day, with dynamic Camel routing, centralized error handling, and a secure transaction pipeline.",
-      vi: "Hệ thống thanh toán cho chương trình phát hành thẻ tín dụng nội địa — nền tảng microservice mô-đun xử lý hàng triệu request giao dịch mỗi ngày, với Camel routing động, xử lý lỗi tập trung và pipeline giao dịch bảo mật.",
+      en: "Payment system for a domestic credit card issuing program — a modular microservice platform with dynamic Camel routing, centralized error handling, and a secure transaction pipeline.",
+      vi: "Hệ thống thanh toán cho chương trình phát hành thẻ tín dụng nội địa — nền tảng microservice mô-đun với Camel routing động, xử lý lỗi tập trung và pipeline giao dịch bảo mật.",
     },
     tech: [
       "Quarkus",
@@ -270,12 +268,12 @@ export const projects: Project[] = [
       role: { en: "Lead Developer", vi: "Lead Developer" },
       team: { en: "3 engineers", vi: "3 kỹ sư" },
       context: {
-        en: "BC Card Viet Nam is building a payment system for a domestic credit card that will be issued in the near future. The platform must process millions of transactional requests per day across internal banking services, with strict requirements on integrity, auditability, and response time.",
-        vi: "BC Card Việt Nam xây dựng hệ thống thanh toán cho thẻ tín dụng nội địa sắp phát hành. Nền tảng phải xử lý hàng triệu request giao dịch mỗi ngày giữa các dịch vụ ngân hàng nội bộ, với yêu cầu khắt khe về tính toàn vẹn, khả năng kiểm toán và thời gian phản hồi.",
+        en: "BC Card Viet Nam was building a payment system for a domestic credit card that would be issued in the near future. The platform had to connect many internal banking services, with strict requirements on integrity, auditability, and response time.",
+        vi: "BC Card Việt Nam khi đó đang xây dựng hệ thống thanh toán cho một thẻ tín dụng nội địa sắp phát hành. Nền tảng phải kết nối nhiều dịch vụ ngân hàng nội bộ, với yêu cầu khắt khe về tính toàn vẹn, khả năng kiểm toán và thời gian phản hồi.",
       },
       problem: {
-        en: "Integrating many banking services traditionally means writing repetitive integration code for every new flow: duplicated business logic, scattered error handling, and slow turnaround whenever a route changes. At millions of requests per day, naive database access and synchronous service calls also become bottlenecks.",
-        vi: "Tích hợp nhiều dịch vụ ngân hàng theo cách truyền thống đồng nghĩa với việc viết code tích hợp lặp đi lặp lại cho mỗi luồng mới: logic nghiệp vụ trùng lặp, xử lý lỗi rải rác, và mỗi lần thay đổi route đều mất nhiều thời gian. Ở quy mô hàng triệu request/ngày, truy cập database trực tiếp và gọi dịch vụ đồng bộ cũng trở thành nút thắt cổ chai.",
+        en: "Integrating many banking services traditionally means writing repetitive integration code for every new flow: duplicated business logic, scattered error handling, and slow turnaround whenever a route changes. Under load, naive database access and synchronous service calls also become bottlenecks.",
+        vi: "Tích hợp nhiều dịch vụ ngân hàng theo cách truyền thống đồng nghĩa với việc viết code tích hợp lặp đi lặp lại cho mỗi luồng mới: logic nghiệp vụ trùng lặp, xử lý lỗi rải rác, và mỗi lần thay đổi route đều mất nhiều thời gian. Khi tải tăng, truy cập database trực tiếp và gọi dịch vụ đồng bộ cũng trở thành nút thắt cổ chai.",
       },
       solution: [
         {
@@ -291,8 +289,8 @@ export const projects: Project[] = [
           vi: "Bổ sung lớp cache Redis và dùng Redis Pub/Sub, Streams cho giao tiếp bất đồng bộ giữa các dịch vụ phân tán.",
         },
         {
-          en: "Designed a secure transaction pipeline using an Author-then-MAC mechanism to guarantee integrity and authenticity of sensitive payment data.",
-          vi: "Thiết kế pipeline giao dịch bảo mật theo cơ chế Author-then-MAC để đảm bảo tính toàn vẹn và xác thực của dữ liệu thanh toán nhạy cảm.",
+          en: "Designed a secure transaction pipeline using an Encrypt-then-MAC mechanism to guarantee integrity and authenticity of sensitive payment data.",
+          vi: "Thiết kế pipeline giao dịch bảo mật theo cơ chế Encrypt-then-MAC để đảm bảo tính toàn vẹn và xác thực của dữ liệu thanh toán nhạy cảm.",
         },
         {
           en: "Built automated reporting workflows with file monitoring and real-time PDF generation using JasperReports, plus scheduled jobs for operational processes.",
@@ -315,74 +313,6 @@ export const projects: Project[] = [
         {
           en: "A transaction processing module supporting high-concurrency internal banking operations",
           vi: "Mô-đun xử lý giao dịch hỗ trợ nghiệp vụ ngân hàng nội bộ với độ đồng thời cao",
-        },
-      ],
-    },
-  },
-  {
-    slug: "vikki-bank-core-banking",
-    title: {
-      en: "Vikki Bank Core Banking",
-      vi: "Core Banking Ngân hàng Vikki",
-    },
-    subtitle: {
-      en: "Backend Developer · 50+ backend engineers, 150+ program",
-      vi: "Backend Developer · 50+ kỹ sư backend, chương trình 150+ người",
-    },
-    description: {
-      en: "Enterprise Core Banking system supporting customer onboarding, account lifecycle management, and transaction processing — event-driven services communicating over Kafka, with Redis caching for high-concurrency scenarios.",
-      vi: "Hệ thống Core Banking doanh nghiệp hỗ trợ onboarding khách hàng, quản lý vòng đời tài khoản và xử lý giao dịch — các dịch vụ hướng sự kiện giao tiếp qua Kafka, dùng Redis cache cho kịch bản đồng thời cao.",
-    },
-    tech: ["Jmix", "Spring Boot", "Apache Kafka", "Redis", "PostgreSQL", "Docker"],
-    featured: true,
-    caseStudy: {
-      role: { en: "Backend Developer", vi: "Backend Developer" },
-      team: {
-        en: "150+ program · 50+ backend · 20 payment",
-        vi: "Chương trình 150+ · 50+ backend · 20 payment",
-      },
-      context: {
-        en: "A full enterprise Core Banking build-out covering customer onboarding, account lifecycle management, and transaction processing, developed by a program of 150+ people with a 50+ strong backend team.",
-        vi: "Dự án xây dựng Core Banking doanh nghiệp hoàn chỉnh, bao phủ onboarding khách hàng, quản lý vòng đời tài khoản và xử lý giao dịch, với chương trình hơn 150 người và đội backend hơn 50 kỹ sư.",
-      },
-      problem: {
-        en: "Core banking modules must stay consistent (ACID) while remaining responsive under high concurrency. Services need to react to each other's events reliably — a failed or lost message in account or transaction processing is unacceptable in banking.",
-        vi: "Các mô-đun core banking phải đảm bảo nhất quán (ACID) trong khi vẫn phản hồi nhanh dưới tải đồng thời cao. Các dịch vụ cần phản ứng với sự kiện của nhau một cách tin cậy — mất hay lỗi một thông điệp trong xử lý tài khoản, giao dịch là điều không thể chấp nhận trong ngân hàng.",
-      },
-      solution: [
-        {
-          en: "Developed core banking modules supporting high-volume account and transaction processing on Jmix and Spring Boot.",
-          vi: "Phát triển các mô-đun core banking hỗ trợ xử lý tài khoản và giao dịch khối lượng lớn trên Jmix và Spring Boot.",
-        },
-        {
-          en: "Implemented Kafka-based event-driven communication for reliable inter-service transaction events.",
-          vi: "Triển khai giao tiếp hướng sự kiện dựa trên Kafka cho các sự kiện giao dịch liên dịch vụ một cách tin cậy.",
-        },
-        {
-          en: "Applied Redis caching to reduce repeated database reads and improve response latency in high-concurrency scenarios.",
-          vi: "Áp dụng Redis cache để giảm đọc lặp lại từ database và cải thiện độ trễ phản hồi trong các kịch bản đồng thời cao.",
-        },
-        {
-          en: "Designed RESTful APIs optimized for ACID-compliant transactional consistency.",
-          vi: "Thiết kế RESTful API tối ưu cho tính nhất quán giao dịch chuẩn ACID.",
-        },
-        {
-          en: "Participated in performance tuning, database optimization, and production deployment for containerized services, with monitoring via Prometheus and Grafana.",
-          vi: "Tham gia tinh chỉnh hiệu năng, tối ưu database và triển khai production cho các dịch vụ container hóa, giám sát bằng Prometheus và Grafana.",
-        },
-      ],
-      results: [
-        {
-          en: "Core banking modules serving high-volume account and transaction processing in production",
-          vi: "Các mô-đun core banking phục vụ xử lý tài khoản và giao dịch khối lượng lớn trên môi trường production",
-        },
-        {
-          en: "Reliable event-driven communication between services over Kafka",
-          vi: "Giao tiếp hướng sự kiện tin cậy giữa các dịch vụ qua Kafka",
-        },
-        {
-          en: "Reduced response latency in high-concurrency flows thanks to Redis caching",
-          vi: "Giảm độ trễ phản hồi trong các luồng đồng thời cao nhờ Redis cache",
         },
       ],
     },
@@ -594,12 +524,44 @@ export type TimelineItem = {
 export const timeline: TimelineItem[] = [
   {
     type: "work",
+    company: {
+      en: "CMC Global (Vikki Bank project)",
+      vi: "CMC Global (dự án Vikki Bank)",
+    },
+    role: { en: "Java Software Engineer", vi: "Kỹ sư phần mềm Java" },
+    period: { en: "Nov 2025 — Present", vi: "11/2025 — Hiện tại" },
+    description: {
+      en: "Developing payment features for a digital bank across multiple microservices and the internal banking portal.",
+      vi: "Phát triển các tính năng thanh toán cho một ngân hàng số trên nhiều microservice và portal ngân hàng nội bộ.",
+    },
+    highlights: [
+      {
+        en: "Delivered SMS-fee collection and automatic apartment-fee payment, from scheduled bill inquiry to ledger posting and customer notification",
+        vi: "Triển khai thu phí SMS và thanh toán phí chung cư tự động, từ truy vấn hoá đơn theo lịch đến hạch toán sổ cái và thông báo cho khách hàng",
+      },
+      {
+        en: "Corrected timeout handling in partner bill payments so that money held by an unclear authorization is reversed",
+        vi: "Sửa cách xử lý timeout trong thanh toán hoá đơn qua đối tác, để khoản tiền bị giữ bởi một lệnh cấp phép chưa rõ kết quả được hoàn lại",
+      },
+      {
+        en: "Extended the shared feature-flag library and rolled it out across the payment services",
+        vi: "Mở rộng thư viện feature flag dùng chung và triển khai cho các service thanh toán",
+      },
+      {
+        en: "Raised line coverage of the main payment service from about 70% to 80% (generated code excluded)",
+        vi: "Nâng coverage theo dòng của service thanh toán chính từ khoảng 70% lên 80% (không tính code sinh tự động)",
+      },
+    ],
+    tech: ["Java 25", "Spring Boot", "WebFlux", "Kafka", "Redis", "PostgreSQL"],
+  },
+  {
+    type: "work",
     company: { en: "BC Card Viet Nam", vi: "BC Card Việt Nam" },
     role: { en: "Java Software Engineer", vi: "Kỹ sư phần mềm Java" },
-    period: { en: "Mar 2025 — Present", vi: "03/2025 — Hiện tại" },
+    period: { en: "Mar 2025 — Nov 2025", vi: "03/2025 — 11/2025" },
     description: {
-      en: "Designing and developing a microservices-based Core Banking system handling millions of requests per day across internal banking services.",
-      vi: "Thiết kế và phát triển hệ thống Core Banking dạng microservices, xử lý hàng triệu request mỗi ngày giữa các dịch vụ ngân hàng nội bộ.",
+      en: "Lead developer building a domestic credit card payment system with Quarkus and Apache Camel.",
+      vi: "Lead developer xây dựng hệ thống thanh toán thẻ tín dụng nội địa với Quarkus và Apache Camel.",
     },
     highlights: [
       {
@@ -619,8 +581,8 @@ export const timeline: TimelineItem[] = [
         vi: "Ứng dụng Redis Pub/Sub và Streams cho giao tiếp bất đồng bộ giữa các dịch vụ phân tán",
       },
       {
-        en: "Applied Author-then-MAC security mechanism to ensure integrity and authenticity of transactional messages",
-        vi: "Áp dụng cơ chế bảo mật Author-then-MAC đảm bảo tính toàn vẹn và xác thực của thông điệp giao dịch",
+        en: "Applied Encrypt-then-MAC security mechanism to ensure integrity and authenticity of transactional messages",
+        vi: "Áp dụng cơ chế bảo mật Encrypt-then-MAC đảm bảo tính toàn vẹn và xác thực của thông điệp giao dịch",
       },
     ],
     tech: ["Quarkus", "Apache Camel", "Redis", "Oracle", "JasperReports"],
